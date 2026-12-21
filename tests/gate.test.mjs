@@ -62,12 +62,12 @@ test('verifier record validation rejects confidence language and missing evidenc
 });
 
 test('authorization validates expiry, branches, authors, caps, revocation', () => {
-  const a = authorization.parse(authorization.template({ grantedBy: 'val', expiresAt: '2999-01-01 00:00', branches: 'develop', authors: 'p-valye', maxMerges: 2 }));
-  assert.equal(authorization.validate(a, { targetBranch: 'develop', authors: ['p-valye'] }).ok, true);
-  assert.equal(authorization.validate(a, { targetBranch: 'main', authors: ['p-valye'] }).ok, false);
+  const a = authorization.parse(authorization.template({ grantedBy: 'owner', expiresAt: '2999-01-01 00:00', branches: 'develop', authors: 'author-a', maxMerges: 2 }));
+  assert.equal(authorization.validate(a, { targetBranch: 'develop', authors: ['author-a'] }).ok, true);
+  assert.equal(authorization.validate(a, { targetBranch: 'main', authors: ['author-a'] }).ok, false);
   assert.ok(authorization.validate(a, { targetBranch: 'develop', authors: ['stranger'] }).reasons[0].includes('stranger'));
-  assert.equal(authorization.validate(a, { targetBranch: 'develop', authors: ['p-valye'], mergesSoFar: 2 }).ok, false);
-  const expired = authorization.parse(authorization.template({ grantedBy: 'val', expiresAt: '2000-01-01 00:00' }));
+  assert.equal(authorization.validate(a, { targetBranch: 'develop', authors: ['author-a'], mergesSoFar: 2 }).ok, false);
+  const expired = authorization.parse(authorization.template({ grantedBy: 'owner', expiresAt: '2000-01-01 00:00' }));
   assert.match(authorization.validate(expired, { targetBranch: 'develop' }).reasons.join(), /expired/);
   const revoked = authorization.parse(a.raw + 'revoked_at: 2026-01-01 00:00\n');
   assert.match(authorization.validate(revoked, { targetBranch: 'develop' }).reasons.join(), /revoked/);
