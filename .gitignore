@@ -2,3 +2,22 @@ node_modules/
 .DS_Store
 *.log
 .watchkeeper/local/
+
+# local agent state and worktrees
+.claude/
+
+# secrets and local settings
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# editors and OS
+.idea/
+.vscode/
+Thumbs.db
+
+# test and build output
+coverage/
+tmp/
